@@ -50,11 +50,12 @@ dev.off()
 # Dashed: the bias alone, ||B|| t^(-sigma) (Theorem 4.6). Vertical line: t_n
 
 pdf("figure2_threshold.pdf", width = 8, height = 4)
-par(mfrow = c(1, 2), mar = c(4, 4, 2, 1), las = 1)
+par(mfrow = c(1, 2), mar = c(4, 5, 2, 1), las = 1)
 for (name in names(title)) {
   tab <- threshold[threshold$example == name, ]
   plot(tab$t, tab$worst_q95, log = "xy", type = "n", main = title[name], xlab = "t",
-       ylab = label["worst_q95"], ylim = range(tab$worst_q95, tab$bias_limit) * c(0.3, 1))
+       ylab = "", ylim = range(tab$worst_q95, tab$bias_limit) * c(0.3, 1))
+  title(ylab = label["worst_q95"], line = 4)
   add_dims(tab, "t", "worst_q95")
   for (i in 1:3) {
     z <- tab[tab$d == dims[i], ]

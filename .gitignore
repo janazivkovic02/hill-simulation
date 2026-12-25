@@ -1,0 +1,10 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Raw simulation results (the scripts create them again)
+results/
+
+# Paper
+*.pdf
